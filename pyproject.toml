@@ -1,19 +1,33 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "zenofai"
-version = "0.1.1"
+version = "0.2.0"
 authors = [
     {name = "Anuj Sadani", email = "anuj.sadani3@gmail.com"}
 ]
-description = "The Zen of GenAI, printed on import"
-readme = "readme.md"
+description = "The Zen of GenAI: principles for AI-assisted software engineering, printed on import"
+readme = "README.md"
 license = "MIT"
-keywords = ["AI", "Python", "Zen", "package"]
+requires-python = ">=3.10"
+keywords = ["AI", "GenAI", "LLM", "Zen", "AI-assisted development", "code review"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent"
+    "Operating System :: OS Independent",
+    "Topic :: Software Development",
 ]
-requires-python = ">=3.8"
+
+[project.urls]
+Homepage = "https://github.com/asadani/zenofai"
+Issues = "https://github.com/asadani/zenofai/issues"
+Changelog = "https://github.com/asadani/zenofai/blob/main/CHANGELOG.md"
+
+[project.scripts]
+zenofai = "zenofai.__main__:main"
+
+[tool.setuptools]
+packages = ["zenofai"]

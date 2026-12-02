@@ -1,25 +1,32 @@
-__version__ = "0.2.0"
-__author__ = "Anuj Sadani"
+"""The Zen of GenAI. Like ``import this``, importing prints the principles.
 
-ZEN_CONCISE = """\
-The Zen of GenAI, by Anuj Sadani
-
-1. Clarity of intent is better than volume of output.
-2. Prompt with purpose—lazy prompting leads to lazy outcome.
-3. Verify relentlessly—AI can hallucinate; your tests should not.
-4. Human judgment is irreplaceable.
-5. Transparency is a powerful ally.
-6. Readability counts, especially in generated code.
-7. Refactor good ideas rather than reinventing vague ones.
-8. Reuse wisdom, not just code.
-9. Every suggestion deserves scrutiny—trust is earned, even by models.
-10. Errors should never be silently ignored unless explicitly understood and accepted.
-11. If code is hard for a human to explain, it’s a bad idea.
-12. If code is easy for a human to explain, it may be a good idea.
-13. In deterministic tasks, keep the temperature zero.
-14. Let code be the documentation.
-15. Bias compounds—challenge familiar patterns.
-16. The best output is the one you truly understand.
+Set the environment variable ZENOFAI_QUIET=1 to import without printing,
+e.g. when using ``zenofai.PRINCIPLES`` as data.
 """
 
-print(ZEN_CONCISE)
+import os
+import sys
+
+from .principles import PRINCIPLES, THEMES, Principle, by_theme, get
+from .render import concise as _concise
+
+__version__ = "0.2.0"
+__author__ = "Anuj Sadani"
+__all__ = ["PRINCIPLES", "THEMES", "Principle", "by_theme", "get", "ZEN_CONCISE"]
+
+ZEN_CONCISE = _concise()
+
+
+def _running_cli() -> bool:
+    # `zenofai ...` console script, or `python -m zenofai ...`: the CLI prints instead.
+    if os.path.basename(sys.argv[0] or "").split(".")[0] == "zenofai":
+        return True
+    orig = sys.orig_argv
+    if "-m" in orig:
+        i = orig.index("-m")
+        return i + 1 < len(orig) and orig[i + 1] == "zenofai"
+    return False
+
+
+if not os.environ.get("ZENOFAI_QUIET") and not _running_cli():
+    print(ZEN_CONCISE)
