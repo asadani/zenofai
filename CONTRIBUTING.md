@@ -32,3 +32,11 @@ python -m unittest discover -s tests -v
 ```
 
 The principles live in `zenofai/principles.py`. Everything else (README, CLI output, checklist) is generated from or checked against that file, so edit it first.
+
+## Releasing
+
+1. Bump `version` in `pyproject.toml` and `__version__` in `zenofai/__init__.py` (a test checks they match), and add a section to `CHANGELOG.md`.
+2. Merge to `main`.
+3. Create a GitHub release with tag `v<version>` (for example `v0.3.0`).
+
+The `Publish to PyPI` workflow then tests, builds and uploads to PyPI via trusted publishing. It refuses to run if the tag doesn't match the version. No API token is needed.
