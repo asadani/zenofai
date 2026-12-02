@@ -12,7 +12,8 @@ Writing software with AI is no longer just about what you type. It's about what 
 `import this` gave Python a shared mindset. `import zenofai` tries to do the same for working with AI: 16 short principles you can remember, cite by number and argue about.
 
 ```bash
-pip install zenofai
+pip install zenofai        # or: uv pip install zenofai / uv add zenofai
+uvx zenofai --random       # run the CLI without installing (uv)
 ```
 
 ```python
