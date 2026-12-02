@@ -15,7 +15,7 @@
 ### Changed
 - Principle 13 is now "In deterministic tasks, pin everything you can." Temperature 0 isn't available on every API and doesn't guarantee identical output; pinning the model, prompt and settings and validating the output does more.
 - Explanations for 4, 5 and 12 sharpened (accountability, disclosing AI use, explainable is necessary but not sufficient).
-- Requires Python 3.9+ (3.8 reached end of life in October 2024).
+- Requires Python 3.10+ (3.8 and 3.9 have reached end of life).
 
 ### Fixed
 - Version mismatch: package metadata said 0.1.1 while `__version__` said 0.2.0.

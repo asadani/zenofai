@@ -75,8 +75,7 @@ class TestImportSideEffect(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", check=True,
         ).stdout
         self.assertIn("Verify before you trust", out)
-        if sys.version_info >= (3, 10):  # orig_argv needed to detect -m
-            self.assertNotIn("Clarity of intent is better than volume of output.\n2.", out)
+        self.assertNotIn("Clarity of intent is better than volume of output.\n2.", out)
 
     def test_verbose_module_still_works(self):
         mod = importlib.import_module("zenofai.verbose")

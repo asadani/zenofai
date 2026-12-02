@@ -21,8 +21,8 @@ def _running_cli() -> bool:
     # `zenofai ...` console script, or `python -m zenofai ...`: the CLI prints instead.
     if os.path.basename(sys.argv[0] or "").split(".")[0] == "zenofai":
         return True
-    orig = getattr(sys, "orig_argv", None)  # Python 3.10+
-    if orig and "-m" in orig:
+    orig = sys.orig_argv
+    if "-m" in orig:
         i = orig.index("-m")
         return i + 1 < len(orig) and orig[i + 1] == "zenofai"
     return False

@@ -11,7 +11,7 @@ authors = [
 description = "The Zen of GenAI: principles for AI-assisted software engineering, printed on import"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["AI", "GenAI", "LLM", "Zen", "AI-assisted development", "code review"]
 classifiers = [
     "Development Status :: 4 - Beta",
